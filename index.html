@@ -2,126 +2,131 @@
 <title>땡자군주 퍼플매크로 제작기</title>
 <meta name="description" content="리니지M 퍼플 매크로 하루 일정을 클릭 몇 번으로 만드는 무료 제작기 · 켄트·오렌 전용 · 오렌2 직장인 혈맹">
 <meta property="og:title" content="땡자군주 퍼플매크로 제작기"><meta property="og:description" content="퍼플 매크로 하루 24시간 일정 자동 제작 · 최신 12/04 v405">
-<meta name="theme-color" content="#0d0c0b">
+<meta name="theme-color" content="#faf9f5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f1ea;--surface:#fffdf8;--surface2:#f9f5ec;--fg:#1a1713;--muted:#6d665a;--line:#e3dccd;--gold:#a9791f;--gold2:#d9b35c;--ember:#b8432f;--kk:#fee500;--kkfg:#191600;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0c0b;--surface:#171513;--surface2:#13110f;--fg:#efe8db;--muted:#a39a8b;--line:#2c2823;--gold:#d8ad55;--gold2:#ecc978;--ember:#e0674f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d0c0b;--surface:#171513;--surface2:#13110f;--fg:#efe8db;--muted:#a39a8b;--line:#2c2823;--gold:#d8ad55;--gold2:#ecc978;--ember:#e0674f;color-scheme:dark}
+/* 2026-12 리뉴얼: 제작기와 같은 🌼 파스텔 개나리 톤 (크림 · 버터 · 다크 브라운) */
+:root{--bg:#faf9f5;--surface:#ffffff;--surface2:#f2efe4;--fg:#25221b;--muted:#6e6759;--line:#e4decb;--accent:#f2df96;--accent-fg:#2b230f;--ink:#7a5f14;--mint:#26736d;--mint-bg:#e3f1ee;--red:#c2410c;--kk:#fee500;--kkfg:#191600;--clk1:#ffffff;--clk2:#f6f2e6;--sh:0 1px 2px rgba(60,48,20,.05),0 8px 24px -12px rgba(60,48,20,.18);--sh-pri:0 2px 8px rgba(175,145,45,.18),inset 0 1px 0 rgba(255,255,255,.65);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141310;--surface:#1c1a16;--surface2:#25231d;--fg:#f2efe6;--muted:#a39c8d;--line:#353128;--accent:#d9c47c;--accent-fg:#1e1808;--ink:#e6d599;--mint:#7fc9bf;--mint-bg:#1d2a27;--red:#f4845f;--clk1:#24211b;--clk2:#1a1814;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);--sh-pri:0 3px 10px rgba(217,196,124,.18),inset 0 1px 0 rgba(255,255,255,.22);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141310;--surface:#1c1a16;--surface2:#25231d;--fg:#f2efe6;--muted:#a39c8d;--line:#353128;--accent:#d9c47c;--accent-fg:#1e1808;--ink:#e6d599;--mint:#7fc9bf;--mint-bg:#1d2a27;--red:#f4845f;--clk1:#24211b;--clk2:#1a1814;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-.serif{font-family:"Noto Serif KR",serif}
-/* nav */
-nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(13,12,11,.78);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid rgba(236,201,120,.16);color:#efe8db}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0d0c0b;z-index:21}
-nav.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
-.logo{font-family:"Noto Serif KR",serif;font-weight:900;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
-.logo i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#f3d98f,#b8892c);color:#1c1408;font-size:15px;box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 4px 14px rgba(216,173,85,.35)}
+/* 상단 메뉴 */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+nav.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.logo i{font-style:normal;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--accent-fg);font-size:16px;box-shadow:var(--sh-pri)}
 nav.top .links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-nav.top .links a{text-decoration:none;font-size:14px;font-weight:500;color:#b9af9f;padding:7px 11px;border-radius:9px;transition:.15s}
-nav.top .links a:hover{color:#fff;background:rgba(255,255,255,.06)}
-nav.top .links a.go{background:linear-gradient(135deg,#ecc978,#c4952f);color:#1c1408;font-weight:800;margin-left:6px}
-/* hero */
-.hero{position:relative;overflow:hidden;color:#efe8db;background:#0b0a09;padding-block:84px 96px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 520px at 78% 10%,rgba(216,173,85,.22),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(184,67,47,.18),transparent 60%),linear-gradient(180deg,#0b0a09,#12100c)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(236,201,120,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(236,201,120,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%)}
-.embers{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.embers b{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#f0b35a;box-shadow:0 0 8px 2px rgba(240,140,60,.6);opacity:0;animation:rise linear infinite}
-@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-620px) translateX(40px);opacity:0}}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+nav.top .links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:7px 11px;border-radius:9px;transition:.15s}
+nav.top .links a:hover{color:var(--fg);background:var(--surface2)}
+nav.top .links a.go{background:var(--accent);color:var(--accent-fg);font-weight:800;margin-left:6px;box-shadow:var(--sh-pri)}
+/* 히어로 */
+.hero{position:relative;overflow:hidden;padding-block:72px 104px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(760px 460px at 82% 18%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 65%),radial-gradient(620px 420px at 2% 75%,color-mix(in srgb,var(--mint-bg) 90%,transparent),transparent 65%);mask-image:linear-gradient(#000 70%,transparent);-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:radial-gradient(color-mix(in srgb,var(--ink) 22%,transparent) 1px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(ellipse at 70% 35%,#000 15%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 35%,#000 15%,transparent 70%)}
+.embers{display:none}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
 .hero-grid>*{min-width:0}
 .badges{display:flex;gap:8px;flex-wrap:wrap}
-.badge{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:999px;border:1px solid rgba(236,201,120,.35);color:#ecc978;background:rgba(236,201,120,.08)}
-.badge .pulse{width:7px;height:7px;border-radius:50%;background:#7ee0a0;box-shadow:0 0 0 0 rgba(126,224,160,.7);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(126,224,160,0)}100%{box-shadow:0 0 0 0 rgba(126,224,160,0)}}
-.badge.srv{color:#efe8db;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
-.hero h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(34px,5.6vw,62px);line-height:1.14;letter-spacing:-.02em;margin:22px 0 18px;text-wrap:balance}
-.hero h1 em{font-style:normal;background:linear-gradient(100deg,#f6dc95 0%,#d8ad55 45%,#f3d98f 70%,#c4952f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:clamp(15.5px,1.9vw,18.5px);color:#c9bea9;max-width:56ch;margin:0 0 30px}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 30%,var(--line));color:var(--ink);background:color-mix(in srgb,var(--accent) 45%,var(--surface))}
+.badge .pulse{width:7px;height:7px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 0 rgba(34,160,107,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,160,107,0)}100%{box-shadow:0 0 0 0 rgba(34,160,107,0)}}
+.badge.srv{color:var(--mint);border-color:color-mix(in srgb,var(--mint) 35%,var(--line));background:var(--mint-bg)}
+.hero h1{font-weight:900;font-size:clamp(34px,5.4vw,60px);line-height:1.16;letter-spacing:-.035em;margin:22px 0 18px;text-wrap:balance}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 85%,transparent) 62%);padding:0 .08em;color:var(--fg)}
+.hero p.lead{font-size:clamp(15.5px,1.9vw,18.5px);color:var(--muted);max-width:56ch;margin:0 0 30px}
+.hero p.lead b{color:var(--fg)}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:16px;padding:14px 22px;border-radius:13px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.pri{background:linear-gradient(135deg,#f3d98f,#c4952f);color:#1c1408;box-shadow:0 10px 30px -8px rgba(216,173,85,.6),0 0 0 1px rgba(255,255,255,.2) inset}
-.btn.ghost{background:rgba(255,255,255,.05);color:#efe8db;border-color:rgba(236,201,120,.35)}
-.btn.ghost:hover{background:rgba(236,201,120,.1)}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:color-mix(in srgb,var(--ink) 28%,transparent);box-shadow:var(--sh-pri),0 10px 24px -12px rgba(175,145,45,.55)}
+.btn.ghost{background:var(--surface);color:var(--fg);border-color:var(--line);box-shadow:var(--sh)}
+.btn.ghost:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}
 .btn.kk{background:var(--kk);color:var(--kkfg)}
-.srvnote{margin-top:22px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#d8ccb4;max-width:56ch}
-.srvnote b{color:#ecc978}.srvnote a{color:#ecc978;font-weight:700}
-.clock{position:relative;max-width:440px;width:100%;margin-left:auto}
-.clock svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
-.clock .tk{stroke:rgba(236,201,120,.35);stroke-width:1.5}.clock .tk.big{stroke:#ecc978;stroke-width:2.5}
-.clock .hn{fill:#8f8471;font:700 12px "JetBrains Mono",monospace;text-anchor:middle}
-.clock .c1{fill:#f3e6c6;font:800 38px "JetBrains Mono",monospace;text-anchor:middle;letter-spacing:.02em}
-.clock .c2{fill:#ecc978;font:700 13px "Noto Sans KR",sans-serif;text-anchor:middle}
-.clock .c3{fill:#8f8471;font:500 11.5px "Noto Sans KR",sans-serif;text-anchor:middle}
-.clock .seg{opacity:0;transform-origin:200px 200px;animation:segin .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
-@keyframes segin{from{opacity:0;transform:scale(.92)}to{opacity:.95;transform:scale(1)}}
-.legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:14px;font-size:12.5px;color:#a39a8b}
-.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
-/* stats */
-.stats{margin-top:-46px;position:relative;z-index:2}
-.stats .wrap>div{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px -24px rgba(0,0,0,.35);overflow:hidden}
+.srvnote{margin-top:22px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);max-width:58ch;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.srvnote b{color:var(--fg)}.srvnote a{color:var(--mint);font-weight:800}
+.clock{position:relative;max-width:440px;width:100%;margin-left:auto;padding:18px;border-radius:28px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}
+.clock svg{width:100%;height:auto;display:block}
+.clock .tk{stroke:color-mix(in srgb,var(--muted) 45%,transparent);stroke-width:1.5}.clock .tk.big{stroke:var(--ink);stroke-width:2.5}
+.clock .hn{fill:var(--muted);font:700 12px "JetBrains Mono",monospace;text-anchor:middle}
+.clock .c1{fill:var(--fg);font:800 36px "JetBrains Mono",monospace;text-anchor:middle;letter-spacing:.01em}
+.clock .c2{fill:var(--mint);font:800 13px "Noto Sans KR",sans-serif;text-anchor:middle}
+.clock .c3{fill:var(--muted);font:500 11.5px "Noto Sans KR",sans-serif;text-anchor:middle}
+.clock .seg{opacity:0;transform-origin:200px 200px;animation:segin .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d);stroke:var(--clk1);stroke-width:1.5}
+@keyframes segin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
+/* 숫자 */
+.stats{margin-top:-54px;position:relative;z-index:2}
+.stats .wrap>div{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
 .stat{padding:22px 24px;border-left:1px solid var(--line);min-width:0}.stat:first-child{border-left:0}
-.stat b{display:block;font:800 clamp(22px,2.6vw,30px)/1.2 "JetBrains Mono",monospace;color:var(--gold);letter-spacing:-.01em}
+.stat b{display:block;font:800 clamp(22px,2.6vw,30px)/1.2 "JetBrains Mono",monospace;color:var(--ink);letter-spacing:-.01em}
 .stat span{font-size:13.5px;color:var(--muted)}
-/* sections */
+/* 공통 섹션 */
 section{padding-block:88px}
-.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
-h2{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.eyebrow{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--ink);text-transform:uppercase;margin-bottom:12px;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--accent) 45%,var(--surface));border:1px solid color-mix(in srgb,var(--ink) 22%,var(--line))}
+h2{font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
 .sub{color:var(--muted);margin:0 0 36px;max-width:62ch}
+/* 기능 */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.f{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
-.f:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gold) 45%,var(--line));box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
-.f.big{grid-column:span 2;grid-row:span 2;background:radial-gradient(500px 260px at 100% 0%,color-mix(in srgb,var(--gold2) 22%,transparent),transparent 70%),var(--surface)}
-.f.wide{grid-column:span 2}
-.fic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:color-mix(in srgb,var(--gold2) 16%,var(--surface2));border:1px solid color-mix(in srgb,var(--gold) 25%,var(--line))}
-.f.big .fic{width:60px;height:60px;font-size:30px;border-radius:16px}
-.f h3{margin:16px 0 6px;font-size:18px;letter-spacing:-.01em}.f.big h3{font-family:"Noto Serif KR",serif;font-size:clamp(22px,2.6vw,28px);font-weight:900}
-.f p{margin:0;color:var(--muted);font-size:14.5px}.f.big p{font-size:16px;max-width:42ch}
-.mbar{margin-top:26px;padding:16px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}.mbar-t{display:flex;justify-content:space-between;font:700 12px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:8px}.mbar-t span:nth-child(2){font-family:"Noto Sans KR",sans-serif}.mbar-b{display:flex;height:22px;border-radius:7px;overflow:hidden;gap:2px}.mbar-b i{display:block}
+.f{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0;overflow:hidden;box-shadow:var(--sh);transition:transform .2s,border-color .2s,box-shadow .2s}
+.f:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+.f.big{grid-column:span 2;grid-row:span 2;background:radial-gradient(520px 280px at 100% 0%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 70%),var(--surface)}
+.f.wide{grid-column:span 2;background:radial-gradient(420px 220px at 0% 100%,var(--mint-bg),transparent 70%),var(--surface)}
+.fic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:var(--surface2);border:1px solid var(--line)}
+.f.big .fic{width:60px;height:60px;font-size:30px;border-radius:16px;background:color-mix(in srgb,var(--accent) 50%,var(--surface))}
+.f h3{margin:16px 0 6px;font-size:18px;letter-spacing:-.02em}.f.big h3{font-size:clamp(22px,2.6vw,28px);font-weight:900}
+.f p{margin:0;color:var(--muted);font-size:14.5px}.f.big p{font-size:16px;max-width:44ch}
+.mbar{margin-top:26px;padding:16px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}.mbar-t{display:flex;justify-content:space-between;font:700 12px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:8px}.mbar-t span:nth-child(2){font-family:"Noto Sans KR",sans-serif}.mbar-b{display:flex;height:24px;border-radius:8px;overflow:hidden;gap:2px}.mbar-b i{display:block}
 .ftags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.ftags span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
 .alt{background:var(--surface2);border-block:1px solid var(--line)}
+/* 시작하기 */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px 22px;min-width:0}
-.step::before{counter-increment:s;content:"0" counter(s);display:block;font:800 32px/1 "JetBrains Mono",monospace;color:transparent;-webkit-text-stroke:1.2px var(--gold);margin-bottom:14px}
-.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:14.5px}
-.step .warn{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ember);background:color-mix(in srgb,var(--ember) 10%,transparent);padding:3px 9px;border-radius:7px}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 22px 22px;min-width:0;box-shadow:var(--sh)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:900 16px/1 "JetBrains Mono",monospace;background:var(--accent);color:var(--accent-fg);box-shadow:var(--sh-pri);margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:14.5px}.step a{color:var(--mint);font-weight:800}
+.step .warn{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);padding:3px 9px;border-radius:7px}
 .note-red{color:#dc2626;font-weight:800}
+/* 받기 */
 .dl{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
-.dcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.dcard.main{background:linear-gradient(160deg,#1b1711,#0f0d0a);color:#efe8db;border-color:rgba(236,201,120,.3)}
-.dcard .fic{margin-bottom:6px}.dcard.main .fic{background:rgba(236,201,120,.12);border-color:rgba(236,201,120,.35)}
-.dcard h3{margin:6px 0 0;font-size:18px}.dcard .note{font-size:13.5px;color:var(--muted);flex:1}.dcard.main .note{color:#b9af9f}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:var(--sh)}
+.dcard.main{background:radial-gradient(420px 240px at 100% 0%,color-mix(in srgb,var(--accent) 60%,transparent),transparent 72%),var(--surface);border-color:color-mix(in srgb,var(--ink) 28%,var(--line))}
+.dcard .fic{margin-bottom:6px}.dcard.main .fic{background:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+.dcard h3{margin:6px 0 0;font-size:18px}.dcard .note{font-size:13.5px;color:var(--muted);flex:1}
 .dcard .btn{margin-top:14px;align-self:flex-start}.dcard .btn.line{background:var(--surface2);border-color:var(--line);color:var(--fg)}
-.timeline{list-style:none;margin:0;padding:0;position:relative}
-.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),transparent)}
-.timeline li{position:relative;display:grid;grid-template-columns:110px 1fr;gap:14px;padding:0 0 22px 34px}.timeline{max-width:900px}
-.tl-dot{position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2.5px solid var(--gold)}
-.timeline li:first-child .tl-dot{background:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 20%,transparent)}
+/* 업데이트 */
+.timeline{list-style:none;margin:0;padding:0;position:relative;max-width:900px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--ink),transparent)}
+.timeline li{position:relative;display:grid;grid-template-columns:110px 1fr;gap:14px;padding:0 0 22px 34px}
+.tl-dot{position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2.5px solid var(--ink)}
+.timeline li:first-child .tl-dot{background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 45%,transparent)}
 .tl-meta{display:flex;flex-direction:column;gap:4px}.tl-meta time{font:800 14px "JetBrains Mono",monospace;color:var(--fg)}
-.tl-meta em{font-style:normal;align-self:flex-start;font:800 12px "JetBrains Mono",monospace;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:6px;padding:1px 7px}
+.tl-meta em{font-style:normal;align-self:flex-start;font:800 12px "JetBrains Mono",monospace;color:var(--ink);background:color-mix(in srgb,var(--accent) 45%,var(--surface));border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:6px;padding:1px 7px}
 .timeline p{margin:0;min-width:0;color:var(--muted);font-size:14.5px}.timeline p b{display:block;color:var(--fg);font-size:16px;font-weight:700;padding-top:2px}
+/* 상담 · 후원 */
 .sup{display:grid;grid-template-columns:320px 1fr;gap:16px}
-.qr{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
-.qr img{width:200px;height:200px;border-radius:14px;background:#fff;padding:10px}
+.qr{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;box-shadow:var(--sh)}
+.qr img{width:200px;height:200px;border-radius:14px;background:#fff;padding:10px;border:1px solid var(--line)}
 .qr code{font-size:12px;color:var(--muted);word-break:break-all}.qr .note{font-size:13px;color:var(--muted)}
-.how{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;min-width:0}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;min-width:0;box-shadow:var(--sh)}
 .how h3{margin:0 0 14px;font-size:18px}
 .how ol{list-style:none;margin:0;padding:0;counter-reset:k;display:grid;gap:10px}
 .how li{counter-increment:k;display:flex;gap:12px;align-items:flex-start;font-size:15px}
 .how li::before{content:counter(k);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px "JetBrains Mono",monospace;background:var(--kk);color:var(--kkfg)}
 .how .note{font-size:13px;color:var(--muted)}
-.final{text-align:center;padding-block:96px;background:radial-gradient(600px 300px at 50% 0%,rgba(216,173,85,.2),transparent 70%),#0b0a09;color:#efe8db}
-.final h2{color:#f3e6c6}.final p{color:#b9af9f;margin:0 auto 28px;max-width:48ch}.final .cta{justify-content:center}
-footer{padding-block:34px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:var(--bg)}
+/* 마지막 */
+.final{text-align:center;padding-block:92px;background:radial-gradient(640px 320px at 50% 0%,color-mix(in srgb,var(--accent) 60%,transparent),transparent 72%),radial-gradient(520px 260px at 50% 100%,var(--mint-bg),transparent 70%),var(--bg);border-top:1px solid var(--line)}
+.final p{color:var(--muted);margin:0 auto 28px;max-width:48ch}.final .cta{justify-content:center}
+footer{padding-block:34px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:var(--surface2)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.clock{margin:8px auto 0;max-width:380px}.bento{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.dl{grid-template-columns:1fr}.sup{grid-template-columns:1fr}.stats .wrap>div{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
-@media (max-width:600px){nav.top .links a:not(.go){display:none}.bento{grid-template-columns:1fr}.f.big,.f.wide{grid-column:auto;grid-row:auto}.steps{grid-template-columns:1fr}.timeline li{grid-template-columns:1fr;gap:6px}.hero{padding-block:56px 84px}section{padding-block:64px}.btn{width:100%}.dcard .btn{width:auto}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.clock .seg{opacity:.95}.reveal{opacity:1;transform:none}}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.clock{margin:8px auto 0;max-width:400px}.bento{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.dl{grid-template-columns:1fr}.sup{grid-template-columns:1fr}.stats .wrap>div{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:600px){nav.top .links a:not(.go){display:none}.bento{grid-template-columns:1fr}.f.big,.f.wide{grid-column:auto;grid-row:auto}.steps{grid-template-columns:1fr}.timeline li{grid-template-columns:1fr;gap:6px}.hero{padding-block:52px 92px}section{padding-block:64px}.btn{width:100%}.dcard .btn{width:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.clock .seg{opacity:1}.reveal{opacity:1;transform:none}}
 </style></head>
 <body>
 <nav class="top"><div class="wrap"><a class="logo" href="#"><i>⚔</i>땡자군주 퍼플매크로</a>
@@ -131,14 +136,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div>
 <div class="badges"><span class="badge"><span class="pulse"></span>최신 12/04 · v405</span><span class="badge srv">🛡 켄트 · 오렌 전용</span></div>
 <h1>퍼플 매크로 하루 일정,<br><em>클릭 몇 번</em>이면 끝.</h1>
-<p class="lead">시작 시각만 고르면 기란감옥 · 본토 · 월드 던전 · 리세마라까지 <b style="color:#efe8db">정확히 24시간</b>으로 짜 드려요. 퍼플에서 바로 불러오는 파일로 받고, HUD로 여러 창을 한눈에 지켜보세요.</p>
+<p class="lead">시작 시각만 고르면 기란감옥 · 본토 · 월드 던전 · 리세마라까지 <b>정확히 24시간</b>으로 짜 드려요. 퍼플에서 바로 불러오는 파일로 받고, HUD로 여러 창을 한눈에 지켜보세요.</p>
 <div class="cta"><a class="btn pri" href="maker/">🛠 제작기 바로 열기</a><a class="btn ghost" href="#start">📘 처음이라면</a></div>
 <div class="srvnote"><span>⚠</span><span><b>켄트 · 오렌</b> 서버 · <b>16:9 화면 비율</b> 기준으로 좌표를 맞췄어요. 레거시 · 기란 · 하이네 서버는 <a href="#support">문의 주세요</a>.</span></div>
 </div>
-<div class="clock"><svg viewBox="0 0 400 400" role="img" aria-label="하루 24시간 일정 예시 시계"><defs><radialGradient id="cg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2216"/><stop offset="1" stop-color="#0f0d0a"/></radialGradient></defs>
-<circle cx="200" cy="200" r="190" fill="url(#cg)" stroke="rgba(236,201,120,.35)"/><circle cx="200" cy="200" r="178" fill="none" stroke="rgba(236,201,120,.12)"/><line x1="200" y1="18" x2="200" y2="30" transform="rotate(0 200 200)" class="tk big"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(15 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(30 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(45 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(60 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(75 200 200)" class="tk"/><line x1="200" y1="18" x2="200" y2="30" transform="rotate(90 200 200)" class="tk big"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(105 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(120 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(135 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(150 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(165 200 200)" class="tk"/><line x1="200" y1="18" x2="200" y2="30" transform="rotate(180 200 200)" class="tk big"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(195 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(210 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(225 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(240 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(255 200 200)" class="tk"/><line x1="200" y1="18" x2="200" y2="30" transform="rotate(270 200 200)" class="tk big"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(285 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(300 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(315 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(330 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(345 200 200)" class="tk"/><path class="seg" style="--d:0.00s" d="M281.8 351.3A172 172 0 0 1 219.8 370.9L214.7 327.2A128 128 0 0 0 260.9 312.6Z" fill="#5fae7a"><title>본토 1.5시간</title></path><path class="seg" style="--d:0.06s" d="M217.7 371.1A172 172 0 0 1 208.5 371.8L206.4 327.8A128 128 0 0 0 213.2 327.3Z" fill="#9d86d9"><title>월보 0.2시간</title></path><path class="seg" style="--d:0.12s" d="M206.5 371.9A172 172 0 0 1 174.9 370.2L181.3 326.6A128 128 0 0 0 204.8 327.9Z" fill="#5bb5d8"><title>시파 0.8시간</title></path><path class="seg" style="--d:0.18s" d="M172.8 369.8A172 172 0 0 1 131.7 357.8L149.2 317.5A128 128 0 0 0 179.8 326.4Z" fill="#d77fae"><title>과말 1.0시간</title></path><path class="seg" style="--d:0.24s" d="M129.8 357.0A172 172 0 0 1 61.9 302.5L97.2 276.3A128 128 0 0 0 147.7 316.8Z" fill="#e07a6a"><title>기란 2.0시간</title></path><path class="seg" style="--d:0.30s" d="M60.7 300.9A172 172 0 0 1 40.1 263.3L81.0 247.1A128 128 0 0 0 96.3 275.1Z" fill="#5fae7a"><title>본토 1.0시간</title></path><path class="seg" style="--d:0.36s" d="M39.3 261.4A172 172 0 0 1 29.8 174.9L73.4 181.3A128 128 0 0 0 80.4 245.7Z" fill="#e07a6a"><title>기란 2.0시간</title></path><path class="seg" style="--d:0.42s" d="M30.2 172.8A172 172 0 0 1 42.2 131.7L82.5 149.2A128 128 0 0 0 73.6 179.8Z" fill="#e8a557"><title>오만 1.0시간</title></path><path class="seg" style="--d:0.48s" d="M43.0 129.8A172 172 0 0 1 97.5 61.9L123.7 97.2A128 128 0 0 0 83.2 147.7Z" fill="#5fae7a"><title>본토 2.0시간</title></path><path class="seg" style="--d:0.54s" d="M99.1 60.7A172 172 0 0 1 136.7 40.1L152.9 81.0A128 128 0 0 0 124.9 96.3Z" fill="#8d9aab"><title>스케줄 1.0시간</title></path><path class="seg" style="--d:0.60s" d="M138.6 39.3A172 172 0 0 1 225.1 29.8L218.7 73.4A128 128 0 0 0 154.3 80.4Z" fill="#5fae7a"><title>본토 2.0시간</title></path><path class="seg" style="--d:0.66s" d="M227.2 30.2A172 172 0 0 1 268.3 42.2L250.8 82.5A128 128 0 0 0 220.2 73.6Z" fill="#8d9aab"><title>스케줄 1.0시간</title></path><path class="seg" style="--d:0.72s" d="M270.2 43.0A172 172 0 0 1 306.9 65.2L279.5 99.7A128 128 0 0 0 252.3 83.2Z" fill="#e07a6a"><title>기란 1.0시간</title></path><path class="seg" style="--d:0.78s" d="M308.5 66.5A172 172 0 0 1 359.9 136.7L319.0 152.9A128 128 0 0 0 280.7 100.7Z" fill="#5fae7a"><title>본토 2.0시간</title></path><path class="seg" style="--d:0.84s" d="M360.7 138.6A172 172 0 0 1 370.9 180.2L327.2 185.3A128 128 0 0 0 319.6 154.3Z" fill="#8d9aab"><title>스케줄 1.0시간</title></path><path class="seg" style="--d:0.90s" d="M371.1 182.3A172 172 0 0 1 357.8 268.3L317.5 250.8A128 128 0 0 0 327.3 186.8Z" fill="#5fae7a"><title>본토 2.0시간</title></path><path class="seg" style="--d:0.96s" d="M357.0 270.2A172 172 0 0 1 334.8 306.9L300.3 279.5A128 128 0 0 0 316.8 252.3Z" fill="#8d9aab"><title>스케줄 1.0시간</title></path><path class="seg" style="--d:1.02s" d="M333.5 308.5A172 172 0 0 1 283.6 350.3L262.2 311.8A128 128 0 0 0 299.3 280.7Z" fill="#5fae7a"><title>본토 1.5시간</title></path><text x="200.0" y="103.0" class="hn">00</text><text x="302.0" y="205.0" class="hn">06</text><text x="200.0" y="307.0" class="hn">12</text><text x="98.0" y="205.0" class="hn">18</text>
-<circle cx="200" cy="200" r="118" fill="none" stroke="rgba(236,201,120,.18)" stroke-dasharray="2 6"/>
-<text x="200" y="186" class="c1">24:00:00</text><text x="200" y="214" class="c2">하루 길이 오차 0ms</text><text x="200" y="238" class="c3">10:05 시작 · 무한 반복</text></svg><div class="legend"><span><i style="background:#5fae7a"></i>본토</span><span><i style="background:#e07a6a"></i>기란</span><span><i style="background:#8d9aab"></i>스케줄</span><span><i style="background:#e8a557"></i>오만</span><span><i style="background:#d77fae"></i>과말</span><span><i style="background:#9d86d9"></i>월보</span><span><i style="background:#5bb5d8"></i>시파</span></div></div>
+<div class="clock"><svg viewBox="0 0 400 400" role="img" aria-label="하루 24시간 일정 예시 시계"><defs><radialGradient id="cg" cx="50%" cy="45%" r="60%"><stop offset="0" style="stop-color:var(--clk1)"/><stop offset="1" style="stop-color:var(--clk2)"/></radialGradient></defs>
+<circle cx="200" cy="200" r="190" fill="url(#cg)" style="stroke:var(--line)"/><circle cx="200" cy="200" r="178" fill="none" style="stroke:var(--line)"/><line x1="200" y1="18" x2="200" y2="30" transform="rotate(0 200 200)" class="tk big"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(15 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(30 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(45 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(60 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(75 200 200)" class="tk"/><line x1="200" y1="18" x2="200" y2="30" transform="rotate(90 200 200)" class="tk big"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(105 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(120 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(135 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(150 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(165 200 200)" class="tk"/><line x1="200" y1="18" x2="200" y2="30" transform="rotate(180 200 200)" class="tk big"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(195 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(210 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(225 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(240 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(255 200 200)" class="tk"/><line x1="200" y1="18" x2="200" y2="30" transform="rotate(270 200 200)" class="tk big"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(285 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(300 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(315 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(330 200 200)" class="tk"/><line x1="200" y1="22" x2="200" y2="27" transform="rotate(345 200 200)" class="tk"/><path class="seg" style="--d:0.00s" d="M281.8 351.3A172 172 0 0 1 219.8 370.9L214.7 327.2A128 128 0 0 0 260.9 312.6Z" fill="#c3e3cb"><title>본토 1.5시간</title></path><path class="seg" style="--d:0.06s" d="M217.7 371.1A172 172 0 0 1 208.5 371.8L206.4 327.8A128 128 0 0 0 213.2 327.3Z" fill="#e9d5ff"><title>월보 0.2시간</title></path><path class="seg" style="--d:0.12s" d="M206.5 371.9A172 172 0 0 1 174.9 370.2L181.3 326.6A128 128 0 0 0 204.8 327.9Z" fill="#bae6fd"><title>시파 0.8시간</title></path><path class="seg" style="--d:0.18s" d="M172.8 369.8A172 172 0 0 1 131.7 357.8L149.2 317.5A128 128 0 0 0 179.8 326.4Z" fill="#fbcfe8"><title>과말 1.0시간</title></path><path class="seg" style="--d:0.24s" d="M129.8 357.0A172 172 0 0 1 61.9 302.5L97.2 276.3A128 128 0 0 0 147.7 316.8Z" fill="#fecaca"><title>기란 2.0시간</title></path><path class="seg" style="--d:0.30s" d="M60.7 300.9A172 172 0 0 1 40.1 263.3L81.0 247.1A128 128 0 0 0 96.3 275.1Z" fill="#c3e3cb"><title>본토 1.0시간</title></path><path class="seg" style="--d:0.36s" d="M39.3 261.4A172 172 0 0 1 29.8 174.9L73.4 181.3A128 128 0 0 0 80.4 245.7Z" fill="#fecaca"><title>기란 2.0시간</title></path><path class="seg" style="--d:0.42s" d="M30.2 172.8A172 172 0 0 1 42.2 131.7L82.5 149.2A128 128 0 0 0 73.6 179.8Z" fill="#fed7aa"><title>오만 1.0시간</title></path><path class="seg" style="--d:0.48s" d="M43.0 129.8A172 172 0 0 1 97.5 61.9L123.7 97.2A128 128 0 0 0 83.2 147.7Z" fill="#c3e3cb"><title>본토 2.0시간</title></path><path class="seg" style="--d:0.54s" d="M99.1 60.7A172 172 0 0 1 136.7 40.1L152.9 81.0A128 128 0 0 0 124.9 96.3Z" fill="#d5dbe2"><title>스케줄 1.0시간</title></path><path class="seg" style="--d:0.60s" d="M138.6 39.3A172 172 0 0 1 225.1 29.8L218.7 73.4A128 128 0 0 0 154.3 80.4Z" fill="#c3e3cb"><title>본토 2.0시간</title></path><path class="seg" style="--d:0.66s" d="M227.2 30.2A172 172 0 0 1 268.3 42.2L250.8 82.5A128 128 0 0 0 220.2 73.6Z" fill="#d5dbe2"><title>스케줄 1.0시간</title></path><path class="seg" style="--d:0.72s" d="M270.2 43.0A172 172 0 0 1 306.9 65.2L279.5 99.7A128 128 0 0 0 252.3 83.2Z" fill="#fecaca"><title>기란 1.0시간</title></path><path class="seg" style="--d:0.78s" d="M308.5 66.5A172 172 0 0 1 359.9 136.7L319.0 152.9A128 128 0 0 0 280.7 100.7Z" fill="#c3e3cb"><title>본토 2.0시간</title></path><path class="seg" style="--d:0.84s" d="M360.7 138.6A172 172 0 0 1 370.9 180.2L327.2 185.3A128 128 0 0 0 319.6 154.3Z" fill="#d5dbe2"><title>스케줄 1.0시간</title></path><path class="seg" style="--d:0.90s" d="M371.1 182.3A172 172 0 0 1 357.8 268.3L317.5 250.8A128 128 0 0 0 327.3 186.8Z" fill="#c3e3cb"><title>본토 2.0시간</title></path><path class="seg" style="--d:0.96s" d="M357.0 270.2A172 172 0 0 1 334.8 306.9L300.3 279.5A128 128 0 0 0 316.8 252.3Z" fill="#d5dbe2"><title>스케줄 1.0시간</title></path><path class="seg" style="--d:1.02s" d="M333.5 308.5A172 172 0 0 1 283.6 350.3L262.2 311.8A128 128 0 0 0 299.3 280.7Z" fill="#c3e3cb"><title>본토 1.5시간</title></path><text x="200.0" y="103.0" class="hn">00</text><text x="302.0" y="205.0" class="hn">06</text><text x="200.0" y="307.0" class="hn">12</text><text x="98.0" y="205.0" class="hn">18</text>
+<circle cx="200" cy="200" r="118" fill="none" style="stroke:var(--line)" stroke-dasharray="2 6"/>
+<text x="200" y="186" class="c1">24:00:00</text><text x="200" y="214" class="c2">하루 길이 오차 0ms</text><text x="200" y="238" class="c3">10:05 시작 · 무한 반복</text></svg><div class="legend"><span><i style="background:#c3e3cb"></i>본토</span><span><i style="background:#fecaca"></i>기란</span><span><i style="background:#d5dbe2"></i>스케줄</span><span><i style="background:#fed7aa"></i>오만</span><span><i style="background:#fbcfe8"></i>과말</span><span><i style="background:#e9d5ff"></i>월보</span><span><i style="background:#bae6fd"></i>시파</span></div></div>
 </div></header>
 <div class="stats"><div class="wrap"><div>
 <div class="stat"><b>0ms</b><span>하루 24시간 오차</span></div>
@@ -149,7 +154,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main>
 <section id="features"><div class="wrap">
 <div class="eyebrow">Features</div><h2>매크로를 만드는 것부터<br>지켜보는 것까지</h2><p class="sub">자주 쓰는 하루 구성을 고르고, 필요한 것만 켜고 끄면 돼요. 실제 게임 화면으로 좌표를 하나하나 확인했어요.</p>
-<div class="bento"><article class="f big"><div class="fic">🗓</div><h3>하루 24시간 자동 구성</h3><p>처음 사용자용 · 평일+오만 · 저랩용 · 월드 던전 · 리세. 시작 시각만 고르면 기란감옥 · 본토 · 스케줄 · 오만 · 과말을 24시간에 딱 맞춰 채워요.</p><div class="mbar"><div class="mbar-t"><span>10:05</span><span>하루 일정 미리 보기</span><span>10:05</span></div><div class="mbar-b"><i style="flex:1.500;background:#5fae7a" title="본토"></i><i style="flex:0.250;background:#9d86d9" title="월보"></i><i style="flex:0.750;background:#5bb5d8" title="시파"></i><i style="flex:1.000;background:#d77fae" title="과말"></i><i style="flex:2.000;background:#e07a6a" title="기란"></i><i style="flex:1.000;background:#5fae7a" title="본토"></i><i style="flex:2.000;background:#e07a6a" title="기란"></i><i style="flex:1.000;background:#e8a557" title="오만"></i><i style="flex:2.000;background:#5fae7a" title="본토"></i><i style="flex:1.000;background:#8d9aab" title="스케줄"></i><i style="flex:2.000;background:#5fae7a" title="본토"></i><i style="flex:1.000;background:#8d9aab" title="스케줄"></i><i style="flex:1.000;background:#e07a6a" title="기란"></i><i style="flex:2.000;background:#5fae7a" title="본토"></i><i style="flex:1.000;background:#8d9aab" title="스케줄"></i><i style="flex:2.000;background:#5fae7a" title="본토"></i><i style="flex:1.000;background:#8d9aab" title="스케줄"></i><i style="flex:1.500;background:#5fae7a" title="본토"></i></div></div><div class=ftags><span>5가지 기본 세트</span><span>카드 끌어서 순서 변경</span><span>시계 · 막대로 미리 보기</span></div></article><article class="f "><div class="fic">🖥</div><h3>HUD 블랙박스</h3><p>최대 10창을 한 화면에서 실시간 감시. PK 피격 · 사망 · 절전 · 무게 초과 · HP 위험 · 희귀 득템을 2초마다 잡아내요.</p></article><article class="f "><div class="fic">📱</div><h3>텔레그램 · 디스코드 알림</h3><p>멈춤 · PK 순간 스샷을 휴대폰으로. 밖에서도 "스샷", "상태"로 화면과 진행을 확인해요.</p></article><article class="f "><div class="fic">🔁</div><h3>리세마라 · 서커스</h3><p>최대 13캐릭이 장비를 돌려 입으며 시련 · 파티 · 스케줄. 리세는 매일 05:00에 고정돼요.</p></article><article class="f "><div class="fic">💍</div><h3>이반 · 기억창 직행</h3><p>순간이동 조종 반지와 기억창으로 마을 · 폭젠 자리까지 바로. 텔레포트 비용을 크게 줄여요.</p></article><article class="f "><div class="fic">💰</div><h3>하루 아데나 가계부</h3><p>텔포 · 입장료 · 버프 · 주문서까지 실측 단가로 하루 소모와 절감액을 계산해요.</p></article><article class="f "><div class="fic">🖱</div><h3>마우스 모드</h3><p>.cfg 없이 마우스로 먼저 시작할 수 있어요. 화면은 16:9 비율 해상도에서만 써 주세요.</p></article><article class="f wide"><div class="fic">🌍</div><h3>월드 · 특수 던전</h3><p>월드 던전 10곳(요일 던전 포함)과 특수 던전 9종을 남은 시간에 맞춰 섞어 돌아요. 실제 게임에서 입장 좌표를 하나하나 확인했어요.</p></article></div></div></section>
+<div class="bento"><article class="f big"><div class="fic">🗓</div><h3>하루 24시간 자동 구성</h3><p>🔰 처음 사용자용은 <b>24칸을 칠하기만</b> 하면 끝. 평일+오만 · 저랩용 · 월드 던전 · 리세는 시작 시각만 고르면 기란감옥 · 본토 · 스케줄 · 오만 · 과말을 24시간에 딱 맞춰 채워요.</p><div class="mbar"><div class="mbar-t"><span>10:05</span><span>하루 일정 미리 보기</span><span>10:05</span></div><div class="mbar-b"><i style="flex:1.500;background:#c3e3cb" title="본토"></i><i style="flex:0.250;background:#e9d5ff" title="월보"></i><i style="flex:0.750;background:#bae6fd" title="시파"></i><i style="flex:1.000;background:#fbcfe8" title="과말"></i><i style="flex:2.000;background:#fecaca" title="기란"></i><i style="flex:1.000;background:#c3e3cb" title="본토"></i><i style="flex:2.000;background:#fecaca" title="기란"></i><i style="flex:1.000;background:#fed7aa" title="오만"></i><i style="flex:2.000;background:#c3e3cb" title="본토"></i><i style="flex:1.000;background:#d5dbe2" title="스케줄"></i><i style="flex:2.000;background:#c3e3cb" title="본토"></i><i style="flex:1.000;background:#d5dbe2" title="스케줄"></i><i style="flex:1.000;background:#fecaca" title="기란"></i><i style="flex:2.000;background:#c3e3cb" title="본토"></i><i style="flex:1.000;background:#d5dbe2" title="스케줄"></i><i style="flex:2.000;background:#c3e3cb" title="본토"></i><i style="flex:1.000;background:#d5dbe2" title="스케줄"></i><i style="flex:1.500;background:#c3e3cb" title="본토"></i></div></div><div class=ftags><span>🔰 24칸 칠하기</span><span>🐉 월드보스 자동</span><span>카드 끌어서 순서 변경</span><span>시계 · 막대로 미리 보기</span></div></article><article class="f "><div class="fic">🖥</div><h3>HUD 블랙박스</h3><p>최대 10창을 한 화면에서 실시간 감시. PK 피격 · 사망 · 절전 · 무게 초과 · HP 위험 · 희귀 득템을 2초마다 잡아내요.</p></article><article class="f "><div class="fic">📱</div><h3>텔레그램 · 디스코드 알림</h3><p>멈춤 · PK 순간 스샷을 휴대폰으로. 밖에서도 "스샷", "상태"로 화면과 진행을 확인해요.</p></article><article class="f "><div class="fic">🔁</div><h3>리세마라 · 서커스</h3><p>최대 13캐릭이 장비를 돌려 입으며 시련 · 파티 · 스케줄. 리세는 매일 05:00에 고정돼요.</p></article><article class="f "><div class="fic">💍</div><h3>이반 · 기억창 직행</h3><p>순간이동 조종 반지와 기억창으로 마을 · 폭젠 자리까지 바로. 텔레포트 비용을 크게 줄여요.</p></article><article class="f "><div class="fic">💰</div><h3>하루 아데나 가계부</h3><p>텔포 · 입장료 · 버프 · 주문서까지 실측 단가로 하루 소모와 절감액을 계산해요.</p></article><article class="f "><div class="fic">🖱</div><h3>마우스 모드</h3><p>.cfg 없이 마우스로 먼저 시작할 수 있어요. 화면은 16:9 비율 해상도에서만 써 주세요.</p></article><article class="f wide"><div class="fic">🌍</div><h3>월드 · 특수 던전</h3><p>월드 던전 10곳(요일 던전 포함)과 특수 던전 9종을 남은 시간에 맞춰 섞어 돌아요. 실제 게임에서 입장 좌표를 하나하나 확인했어요.</p></article></div></div></section>
 <section id="start" class="alt"><div class="wrap">
 <div class="eyebrow">Getting started</div><h2>4단계면 바로 시작</h2><p class="sub">게임 세팅을 맞춘 뒤 일정을 만들어 퍼플에서 불러오면 끝이에요. 그림 설명은 제작기의 <span class="note-red">필독사항!!</span> 탭에 있어요.</p>
 <div class="steps">
@@ -166,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="dcard"><div class="fic">⌨️</div><h3>단축키 세팅 (.cfg)</h3><p class="note">2-1 키보드단축키설정 (ver251109)</p><a class="btn line" href="files/keyboard_ver251109.cfg" download="2-1 키보드단축키설정 (ver251109).cfg">.cfg 받기</a></div>
 </div></div></section>
 <section id="updates" class="alt"><div class="wrap">
-<div class="eyebrow">Changelog</div><h2>최근 업데이트</h2><p class="sub">지금까지 348번 넘게 고치고 더했어요. 전체 내역은 제작기 <span class="note-red">필독사항!!</span> 탭 맨 아래에 있어요.</p>
+<div class="eyebrow">Changelog</div><h2>최근 업데이트</h2><p class="sub">꾸준히 고치고 더하고 있어요. 전체 내역은 제작기 <span class="note-red">필독사항!!</span> 탭 맨 아래에 있어요.</p>
 <ul class="timeline"><li><div class="tl-dot"></div><div class="tl-meta"><time>12/04</time><em>v405</em></div><p><b>🗼 오만의 탑 층 이동 주문서 설명 사진을 최신 화면으로</b></p></li><li><div class="tl-dot"></div><div class="tl-meta"><time>12/04</time><em>v404</em></div><p><b>🕛 24칸 시계 보기를 24시간 시계 방향(00시 위)에 맞춤</b></p></li><li><div class="tl-dot"></div><div class="tl-meta"><time>12/04</time><em>v403</em></div><p><b>🧭 처음 사용자용은 가운데에서 24칸 칠하기부터 파일 받기까지</b></p></li><li><div class="tl-dot"></div><div class="tl-meta"><time>12/04</time><em>v402</em></div><p><b>🎨 처음 사용자용을 24칸 전용 화면으로 새로 · 칸 칠하기 · 막대/시계 보기</b></p></li><li><div class="tl-dot"></div><div class="tl-meta"><time>12/04</time><em>v401</em></div><p><b>🐉 처음 사용자용 시간표·시계 한 자리로 · 월드보스 자동으로 딱 맞는 시간에</b></p></li><li><div class="tl-dot"></div><div class="tl-meta"><time>12/04</time><em>v400</em></div><p><b>🔰 처음 사용자용을 한 화면으로 단순하게 · 폭젠 고르기 · 반지로 기억 장소 이동</b></p></li></ul></div></section>
 <section id="support"><div class="wrap">
 <div class="eyebrow">Support</div><h2>💬 상담 및 후원</h2><p class="sub">문의 · 기능 개발 요청은 오픈채팅으로 편하게 남겨 주세요. 후원은 선택이에요.</p>
