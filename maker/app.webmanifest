@@ -1,0 +1,17 @@
+{
+  "id": "/purple-macro/maker/",
+  "name": "퍼플 녹화매크로 제작기",
+  "short_name": "퍼플 제작기",
+  "description": "땡자군주가 만든 퍼플 녹화매크로 제작기",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f7fc",
+  "theme_color": "#f0edf8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
